@@ -1,5 +1,5 @@
 name: 'marketo'
-version: '1.5.0'
+version: '1.6.0'
 config-version: 2
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 on-run-start: "{{ lead_history_columns_warning() }}"
@@ -31,9 +31,9 @@ models:
     intermediate:
       +materialized: ephemeral
       int_marketo__lead:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
     staging:
       +materialized: table
       +schema: marketo_source
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
